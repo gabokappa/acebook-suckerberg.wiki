@@ -1,1 +1,1 @@
-Welcome to the acebook-suckerberg wiki!
+Please check other pages.
