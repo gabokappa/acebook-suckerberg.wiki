@@ -1,6 +1,6 @@
 After receiving the set of new features from the client, we began setting up the tables in the databases
 
-HOW TO CREATE A TABLE IN RAILS
+## HOW TO CREATE A TABLE IN RAILS
 
 We used rails commands to create a tables for Comments and Likes by running the following commands:
 ```
@@ -12,24 +12,23 @@ The columns in the databases can be modified in the schema.rb
 
 After the above command is run. I need to go into my bin/rails file and add #!/usr/bin/env ruby to the top.
 
-Then run rake db:migrate
+Then run:
+- rake db:migrate
 - rake db:create
 - And run rspec to create the table in the test environment
 
 If there are any issues try running bin/rails db:migrate
 bin/rails db:create
 
-To link one database to another: 
+### To link user_id and post_id to columns in the the comments table in the database: 
 
-- rails generate migration AddUserRefToComments user:references
-- rails generate migration AddPostRefToComments post:references
-
-
-class Comment < ApplicationRecord
-  belongs_to :user, :post
-end
+```
+$rails generate migration AddUserRefToComments user:references
+$rails generate migration AddPostRefToComments post:references
+```
 
 
+```
 class User < ApplicationRecord
   # Include default devise modules. Others available are:
   # :confirmable, :lockable, :timeoutable, :trackable and :omniauthable, :rememberable, :recoverable,
@@ -37,7 +36,7 @@ class User < ApplicationRecord
   has_many :posts
   has_many :comments
 end
-
+```
 **config/routes.rb**
 ```
 rRails.application.routes.draw do
@@ -85,7 +84,23 @@ class User < ApplicationRecord
 end
 ```
 
-Details for comments
+### Views and Controller
+As the creating a new comment object is actioned in the Post index.html view, we needed to find a way to pass the Post ID to the CommentsController Comments.new method and Comments.create. In order to that we added this to the new.htlm.erb in order to pass the @post_id value from Comment.new, when it is invoked in the Posts index. 
+
+```
+<%= form.hidden_field :post_test, :value => @post.id %>
+```
+
+The entire code looked like this:
+```
+<%= form_for @comment do |form| %>
+  <%= form.label :message %>
+  <%= form.text_area :message %>
+<%= form.hidden_field :post_test, :value => @post.id %>
+  <%= form.submit "Submit" %>
+<% end %>
+```
+
+Further reading and refereces
 https://stackoverflow.com/questions/34757168/ruby-on-rails-adding-comments-to-post
 
-Added this to the new.htlm.erb in order to pass the @post_id value from Comment.new, when it is invoked in the Posts index. 
