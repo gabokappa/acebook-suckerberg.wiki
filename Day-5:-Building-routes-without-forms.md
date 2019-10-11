@@ -9,7 +9,7 @@ Our solution requires 4 steps
 - 0) Set up a feature test (not explained in detail)
 - 1) Define a custom route in the route.rb file and link to it in the relevant erb file
 - 2) Create up a unit test on the controller
-- 2) Configuring the like action controller to create new like objects from this custom route
+- 3) Configuring the like action controller to create new like objects from this custom route
 
 # Define a custom route
 
@@ -29,5 +29,20 @@ In the erb file:
 ```
 This creates a link that directs to the likeposts path with the post ID as parameter.
 
+# Create a unit test in the controller
 
+```
+get :create_no_form_posts, params: { post_id: new_post.id}
+expect(Like.all[0]).to be
+```
+Notice the parameters are passed in a hash.
 
+# Configuring the like action controller
+
+```
+def create_no_form_posts
+    @like = Like.create({ liked: 1 , post_id: params[:post_id], user_id: current_user.id})
+    redirect_to posts_url
+  end
+```
+Notice the data to create and store the new like is passed on as a hash. 
