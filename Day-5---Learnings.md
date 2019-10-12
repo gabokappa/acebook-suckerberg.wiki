@@ -53,3 +53,4 @@ In the db/schema.rb we add an instruction to the foreign key constraint, that on
   add_foreign_key "likes", "users", on_delete: :cascade
   add_foreign_key "posts", "users", on_delete: :cascade
 ```
+For further information: https://stackoverflow.com/questions/48739646/pgforeignkeyviolation-error-update-or-delete-on-table-xxx-violates-foreign
